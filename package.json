@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "deploy": "npm run build && aws s3 sync dist/ s3://commentube.dustintoff.com --delete --cache-control 'public, max-age=900'",
+    "deploy": "npm run build && aws s3 sync dist/ s3://commentube.dustintoff.com --delete --cache-control 'public, max-age=900' --exclude help && aws s3 cp dist/help s3://commentube.dustintoff.com/help --content-type 'text/html' --cache-control 'public, max-age=900'",
     "dev": "vite",
     "preview": "vite preview --host"
   },

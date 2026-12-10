@@ -1,7 +1,9 @@
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
+import { ViteFaviconsPlugin } from 'vite-plugin-favicon';
 
 export default defineConfig({
+  plugins: [ViteFaviconsPlugin({ source: './favicon.png', rootIco: true })],
   build: {
     rollupOptions: {
       input: {
